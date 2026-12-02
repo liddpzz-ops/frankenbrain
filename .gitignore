@@ -1,0 +1,10 @@
+# Secrets and local state — never commit real keys or logs.
+.env
+providers.json
+*.log
+logs/
+node_modules/
+
+# NOTE: .kiro/ is intentionally NOT ignored.
+# The Kiro specs/steering/hooks in .kiro/ are part of this project's
+# submission evidence and must stay in the repository.
