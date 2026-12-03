@@ -56,7 +56,7 @@ who lives on free tiers:
 
 ```bash
 # Node >= 22 required. No install step — there are no dependencies.
-git clone <repo-url> frankenbrain
+git clone https://github.com/liddpzz-ops/frankenbrain.git frankenbrain
 cd frankenbrain
 
 # 1. Run with DemoBrain only (works offline, no keys at all)
