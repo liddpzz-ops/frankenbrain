@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrankenBrain — The Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="lab-header">
+    <h1>⚡ FrankenBrain</h1>
+    <p class="tagline">Stitching dead providers into one living endpoint</p>
+    <div class="vitals" id="gateway-vitals">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span id="gateway-status">Connecting to lab…</span>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="shelf-heading">
+      <h2 id="shelf-heading">🧠 The Brain Shelf</h2>
+      <div id="brain-shelf" class="brain-shelf" aria-live="polite">
+        <p class="loading">Loading brains…</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="log-heading">
+      <h2 id="log-heading">📒 Routing Log</h2>
+      <div class="log-panel">
+        <table class="log-table" id="routing-log-table">
+          <caption class="sr-only">Recent routing decisions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Provider</th>
+              <th scope="col">Model</th>
+              <th scope="col">Reason</th>
+              <th scope="col">Outcome</th>
+              <th scope="col">Latency</th>
+            </tr>
+          </thead>
+          <tbody id="routing-log-body">
+            <tr><td colspan="6" class="loading">Loading routing log…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FrankenBrain — an OpenAI-compatible gateway. <span id="footer-models"></span></p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+/* FrankenBrain — Frankenstein-lab theme. Dark lab, green vitals. */
+
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel-hover: #1c2129;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --green-dim: #238636;
+  --red: #f85149;
+  --amber: #d29922;
+  --grey: #6e7681;
+  --blue: #58a6ff;
+  --flash: rgba(63, 185, 80, 0.35);
+  --flash-red: rgba(248, 81, 73, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(ellipse at top, #1a2f1a 0%, var(--bg) 60%);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+
+.lab-header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  letter-spacing: 0.05em;
+  color: var(--green);
+  text-shadow: 0 0 12px var(--green-dim);
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+  font-style: italic;
+}
+
+.vitals {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--green);
+}
+
+.pulse-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px var(--green); }
+  50% { opacity: 0.4; box-shadow: none; }
+}
+
+/* ---------- Main layout ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: grid;
+  gap: 3rem;
+}
+
+h2 {
+  color: var(--text);
+  border-bottom: 2px solid var(--green-dim);
+  padding-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.loading { color: var(--muted); font-style: italic; }
+
+/* ---------- Brain shelf ---------- */
+
+.brain-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(35, 134, 54, 0.05) 100%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 120px;
+  /* The "shelf" edge */
+  box-shadow: 0 6px 0 -2px var(--border);
+}
+
+.brain-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.brain-card:hover {
+  border-color: var(--green-dim);
+  transform: translateY(-2px);
+}
+
+.brain-card.state-healthy { border-left: 4px solid var(--green); }
+.brain-card.state-probing { border-left: 4px solid var(--amber); }
+.brain-card.state-killed  { border-left: 4px solid var(--red); }
+.brain-card.state-unhealthy { border-left: 4px solid var(--red); }
+.brain-card.state-no-key  { border-left: 4px solid var(--grey); }
+
+.brain-card .brain-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.brain-card .brain-id {
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.brain-card .brain-kind {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.brain-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-family: ui-monospace, monospace;
+}
+
+.state-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.state-healthy .state-dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.state-probing .state-dot { background: var(--amber); }
+.state-killed .state-dot  { background: var(--red); }
+.state-unhealthy .state-dot { background: var(--red); }
+.state-no-key .state-dot  { background: var(--grey); }
+
+.state-healthy .state-text { color: var(--green); }
+.state-probing .state-text { color: var(--amber); }
+.state-killed .state-text  { color: var(--red); }
+.state-unhealthy .state-text { color: var(--red); }
+.state-no-key .state-text  { color: var(--grey); }
+
+.brain-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+}
+
+.brain-meta dt { color: var(--muted); }
+.brain-meta dd { margin: 0; color: var(--text); }
+
+.brain-model {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: var(--blue);
+  word-break: break-all;
+}
+
+.brain-card .brain-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+/* ---------- Kill switch button ---------- */
+
+.kill-btn, .revive-btn {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.kill-btn {
+  background: #3d1418;
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.kill-btn:hover, .kill-btn:focus-visible {
+  background: #5c1e22;
+  box-shadow: 0 0 8px rgba(248, 81, 73, 0.4);
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.kill-btn:active { transform: scale(0.98); }
+
+.revive-btn {
+  background: #12291a;
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.revive-btn:hover, .revive-btn:focus-visible {
+  background: #1a3d25;
+  box-shadow: 0 0 8px rgba(63, 185, 80, 0.4);
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.revive-btn:active { transform: scale(0.98); }
+
+/* ---------- Flash animation on state change / failover ---------- */
+
+.brain-card.flash-died {
+  animation: flash-red 0.8s ease-out;
+}
+
+.brain-card.flash-alive {
+  animation: flash-green 0.8s ease-out;
+}
+
+@keyframes flash-red {
+  0% { background: var(--flash-red); border-color: var(--red); }
+  100% { background: var(--panel); }
+}
+
+@keyframes flash-green {
+  0% { background: var(--flash); border-color: var(--green); }
+  100% { background: var(--panel); }
+}
+
+/* ---------- Routing log table ---------- */
+
+.log-panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  background: var(--panel);
+}
+
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.log-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  color: var(--green);
+  border-bottom: 2px solid var(--green-dim);
+  white-space: nowrap;
+}
+
+.log-table td {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.log-table tr:hover td { background: var(--panel-hover); }
+
+.outcome-success { color: var(--green); }
+.outcome-failover,
+.outcome-error, .outcome-skipped { color: var(--amber); }
+.outcome-all-providers-failed,
+.outcome-no-adapter { color: var(--red); }
+
+.reason-failover { color: var(--amber); font-weight: 700; }
+.reason-killed { color: var(--red); font-weight: 700; }
+
+tr.log-row-flash {
+  animation: flash-red 0.8s ease-out;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 1rem;
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
